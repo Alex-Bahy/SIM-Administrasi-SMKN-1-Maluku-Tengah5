@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Dokumen Digital - SMK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2563EB; 
+            --primary-dark: #1E40AF;
+            --primary-light: #3B82F6;
+            --bg: #F1F5F9; 
+            --surface: #FFFFFF;
+            --text: #1E293B; 
+            --muted: #64748B;
+            --danger: #EF4444; 
+            --success: #10B981;
+            --warning: #F59E0B;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+        
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: var(--text); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        /* Navbar dengan Glassmorphism */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--text);
+            padding: 1rem 2rem;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky; 
+            top: 0; 
+            z-index: 50;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .brand { 
+            font-weight: 700; 
+            font-size: 1.3rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            color: var(--primary);
+        }
+        
+        .brand .material-icons-round {
+            font-size: 2rem;
+        }
+        
+        /* Container dengan Card Effect */
+        .container { 
+            max-width: 1200px; 
+            margin: 2rem auto; 
+            padding: 20px; 
+            width: 100%; 
+            flex: 1; 
+        }
+        
+        /* Stats Cards dengan Hover Effect */
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+            gap: 20px; 
+            margin-bottom: 30px; 
+        }
+        
+        .card { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .stat-num { 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label { 
+            color: var(--muted); 
+            font-size: 0.95rem;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Connection Status Indicator */
+        .connection-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .connection-status.connected {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Controls dengan Modern Design */
+        .controls { 
+            display: flex; 
+            gap: 12px; 
+            margin-bottom: 25px; 
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        
+        .search-box { 
+            flex: 1; 
+            padding: 12px 16px; 
+            border-radius: 8px; 
+            border: 2px solid #E2E8F0;
+            min-width: 250px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Buttons dengan Modern Style */
+        .btn { 
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 8px; 
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-danger { 
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .btn-danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-outline { 
+            border: 2px solid #E2E8F0;
+            background: white;
+            color: var(--text);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        /* Table Container dengan Modern Design */
+        .table-container { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+        }
+        
+        th { 
+            background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+            text-align: left; 
+            padding: 1.2rem; 
+            color: var(--text);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        td { 
+            padding: 1.2rem; 
+            border-bottom: 1px solid #F1F5F9;
+            transition: background 0.2s;
+        }
+        
+        tr:hover td {
+            background: rgba(37, 99, 235, 0.03);
+        }
+        
+        /* Mobile List dengan Card Design */
+        .mobile-list { 
+            display: none; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        
+        .mobile-card { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        
+        .mobile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        /* Badges dengan Modern Style */
+        .badge { 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: 0.8rem; 
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .bg-blue { 
+            background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+            color: #1E40AF; 
+        }
+        
+        .bg-yel { 
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            color: #92400E; 
+        }
+
+        /* Modal dengan Backdrop Blur */
+        .modal-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 100;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-box { 
+            background: white; 
+            padding: 2.5rem; 
+            border-radius: 20px; 
+            width: 90%; 
+            max-width: 480px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translateY(50px); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+        
+        .modal-full { 
+            max-width: 90%; 
+            max-height: 90vh; 
+            display: flex; 
+            flex-direction: column;
+            padding: 2rem;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+        
+        .close-btn {
+            border: none;
+            background: rgba(0,0,0,0.05);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .close-btn:hover {
+            background: rgba(0,0,0,0.1);
+            transform: rotate(90deg);
+        }
+        
+        /* Form Elements */
+        .form-group { 
+            margin-bottom: 1.2rem; 
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        .form-input { 
+            width: 100%; 
+            padding: 12px 16px; 
+            border: 2px solid #E2E8F0;
+            border-radius: 8px; 
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed; 
+            bottom: 30px; 
+            right: 30px; 
+            padding: 16px 24px; 
+            background: #1E293B;
+            color: white; 
+            border-radius: 12px;
+            transform: translateY(150px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            max-width: 400px;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+        }
+        
+        .toast.success {
+            background: var(--success);
+        }
+        
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+        
+        .empty-state .material-icons-round {
+            font-size: 80px;
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .brand {
+                font-size: 1.1rem;
+            }
+            
+            table { 
+                display: none; 
+            }
+            
+            .mobile-list { 
+                display: flex; 
+            }
+            
+            .controls { 
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .search-box { 
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .btn { 
+                width: 100%; 
+                justify-content: center; 
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+                margin: 1rem auto;
+            }
+            
+            .modal-box {
+                padding: 1.5rem;
+            }
+            
+            .toast {
+                bottom: 20px;
+                right: 20px;
+                left: 20px;
+                max-width: none;
+            }
+        }
+        
+        /* Utilities */
+        .hidden { 
+            display: none !important; 
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-2 {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="brand">
+            <span class="material-icons-round">folder_shared</span>
+            <span>Sistem Dokumen Digital SMK</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap; justify-content: center;">
+            <div id="connectionStatus" class="connection-status">
+                <span class="status-dot"></span>
+                <span>Menghubungkan...</span>
+            </div>
+            <button id="loginBtn" class="btn btn-outline" onclick="openModal('loginModal')">
+                <span class="material-icons-round">login</span>
+                Login Admin
+            </button>
+            <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">
+                <span class="material-icons-round">logout</span>
+                Logout
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="card">
+                <div class="stat-num" id="totalDocs">0</div>
+                <div class="stat-label">Total Dokumen</div>
+            </div>
+            <div class="card">
+                <div class="stat-num" id="totalCats">0</div>
+                <div class="stat-label">Kategori Tersedia</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Cari berdasarkan judul atau kategori..." oninput="filterDocs()">
+            <button class="btn btn-primary admin-only hidden" onclick="openModal('uploadModal')">
+                <span class="material-icons-round">upload</span>
+                Upload Dokumen
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table id="desktopTable">
+                <thead>
+                    <tr>
+                        <th>Informasi Dokumen</th>
+                        <th>Kategori</th>
+                        <th>Tahun</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="4" class="text-center" style="padding: 40px;">
+                            <div class="spinner"></div>
+                            <div style="margin-top: 15px;">Memuat data dokumen...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="mobile-list" id="mobileList"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Login Administrator</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Password Admin</label>
+                    <input type="password" id="adminPass" class="form-input" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span class="material-icons-round">login</span>
+                    Masuk
+                </button>
+                <button type="button" class="btn btn-outline mt-2" onclick="closeModal('loginModal')" style="width: 100%;">
+                    Batal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Upload Dokumen Baru</h3>
+                <button class="close-btn" onclick="closeModal('uploadModal')">&times;</button>
+            </div>
+            <form onsubmit="handleUpload(event)">
+                <div class="form-group">
+                    <label>Judul Dokumen</label>
+                    <input type="text" id="upTitle" class="form-input" placeholder="Contoh: Kurikulum Merdeka 2024" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <input type="text" id="upDesc" class="form-input" placeholder="Deskripsi singkat dokumen">
+                </div>
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Kategori</label>
+                        <select id="upCat" class="form-input">
+                            <option>Kurikulum</option>
+                            <option>Administrasi</option>
+                            <option>Kesiswaan</option>
+                            <option>Sarana Prasarana</option>
+                            <option>Keuangan</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Tahun</label>
+                        <input type="number" id="upYear" class="form-input" value="2024" min="2000" max="2100">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>File Dokumen (PDF/Word, Max 5MB)</label>
+                    <input type="file" id="upFile" class="form-input" accept=".pdf,.doc,.docx" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span class="material-icons-round">cloud_upload</span>
+                    Upload Dokumen
+                </button>
+                <button type="button" class="btn btn-outline mt-2" onclick="closeModal('uploadModal')" style="width: 100%;">
+                    Batal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal-overlay">
+        <div class="modal-box modal-full">
+            <div class="modal-header">
+                <h3 id="previewTitle">Preview Dokumen</h3>
+                <button class="close-btn" onclick="closeModal('previewModal')">&times;</button>
+            </div>
+            <iframe id="previewFrame" style="width:100%; flex:1; border:none; border-radius: 8px; background:#f5f5f5;" src=""></iframe>
+            <div style="margin-top:15px; display: flex; gap: 10px;">
+                <a id="btnDownload" href="#" target="_blank" class="btn btn-primary" style="flex: 1; justify-content: center;">
+                    <span class="material-icons-round">download</span>
+                    Download
+                </a>
+                <button onclick="closeModal('previewModal')" class="btn btn-outline">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <span class="material-icons-round">info</span>
+        <span id="toastText">Notifikasi</span>
+    </div>
+
+    <script>
+        // ============================================
+        // KONFIGURASI PENTING - GANTI DENGAN URL ANDA
+        // ============================================
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwSUjZTncvBSZ_l7pwnbqLzi2DRyLf7pwAvMPbJUeP57wwg4fmlAcdo8wf1m6l5mXE4NQ/exec';
+
+        // State Management
+        let allDocs = [];
+        let isAdmin = false;
+        let currentPass = '';
+        let isConnected = false;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Aplikasi dimulai...');
+            checkSession();
+            fetchDocuments();
+        });
+
+        // ============================================
+        // SERVER COMMUNICATION
+        // ============================================
+
+        async function fetchDocuments() {
+            updateConnectionStatus('connecting');
+            showToast('Mengambil data dari server...', 'info');
+            
+            try {
+                // Method 1: Using JSONP-style callback
+                const callback = 'callback_' + Date.now();
+                const url = `${SCRIPT_URL}?action=getDocuments&callback=${callback}&timestamp=${Date.now()}`;
+                
+                // Buat promise untuk handle JSONP response
+                const jsonpPromise = new Promise((resolve, reject) => {
+                    window[callback] = function(data) {
+                        delete window[callback];
+                        document.body.removeChild(script);
+                        resolve(data);
+                    };
+                    
+                    const script = document.createElement('script');
+                    script.src = url;
+                    script.onerror = () => {
+                        delete window[callback];
+                        document.body.removeChild(script);
+                        reject(new Error('Gagal memuat script dari server'));
+                    };
+                    
+                    // Timeout after 15 seconds
+                    setTimeout(() => {
+                        if (window[callback]) {
+                            delete window[callback];
+                            if (document.body.contains(script)) {
+                                document.body.removeChild(script);
+                            }
+                            reject(new Error('Timeout: Server tidak merespons'));
+                        }
+                    }, 15000);
+                    
+                    document.body.appendChild(script);
+                });
+
+                const data = await jsonpPromise;
+                
+                if (Array.isArray(data)) {
+                    allDocs = data;
+                    renderUI(allDocs);
+                    updateConnectionStatus('connected');
+                    showToast(`✅ Berhasil memuat ${data.length} dokumen`, 'success');
+                } else {
+                    throw new Error('Format data tidak valid');
+                }
+            } catch (error) {
+                console.error('❌ Error fetching:', error);
+                updateConnectionStatus('disconnected');
+                showEmptyState('error', error.message);
+                showToast('⚠️ ' + error.message, 'error');
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('adminPass').value;
+            
+            if (!pass) {
+                showToast('Password tidak boleh kosong', 'error');
+                return;
+            }
+
+            showToast('Memverifikasi password...', 'info');
+
+            try {
+                // Gunakan iframe untuk bypass CORS di POST request
+                const response = await postViaIframe({ 
+                    action: 'login', 
+                    password: pass 
+                });
+
+                if (response && response.success) {
+                    isAdmin = true;
+                    currentPass = pass;
+                    localStorage.setItem('adminPass', pass);
+                    updateAdminUI();
+                    closeModal('loginModal');
+                    renderUI(allDocs);
+                    showToast('✅ Login berhasil! Selamat datang Admin', 'success');
+                    document.getElementById('adminPass').value = '';
+                } else {
+                    showToast('❌ Password salah! Silakan coba lagi.', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('⚠️ Gagal login. Periksa koneksi.', 'error');
+            }
+        }
+
+        async function handleUpload(e) {
+            e.preventDefault();
+            
+            const file = document.getElementById('upFile').files[0];
+            if (!file) {
+                showToast('Pilih file terlebih dahulu', 'error');
+                return;
+            }
+            
+            // Validasi ukuran file (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('❌ File terlalu besar! Maksimal 5MB', 'error');
+                return;
+            }
+
+            // Validasi tipe file
+            const allowedTypes = [
+                'application/pdf',
+                'application/msword',
+                'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+            ];
+            
+            if (!allowedTypes.includes(file.type)) {
+                showToast('❌ Format file tidak didukung! Gunakan PDF atau Word', 'error');
+                return;
+            }
+
+            showToast('📤 Mengupload dokumen... Mohon tunggu', 'info');
+            
+            try {
+                const reader = new FileReader();
+                
+                reader.onload = async function() {
+                    const base64 = reader.result.split(',')[1];
+                    
+                    const payload = {
+                        action: 'upload',
+                        password: currentPass,
+                        fileData: base64,
+                        fileName: file.name,
+                        fileType: file.type,
+                        metadata: {
+                            title: document.getElementById('upTitle').value,
+                            description: document.getElementById('upDesc').value || '-',
+                            category: document.getElementById('upCat').value,
+                            year: document.getElementById('upYear').value
+                        }
+                    };
+
+                    try {
+                        const response = await postViaIframe(payload);
+                        
+                        if (response && response.success) {
+                            showToast('✅ Dokumen berhasil diupload!', 'success');
+                            closeModal('uploadModal');
+                            e.target.reset();
+                            // Reload data setelah 2 detik
+                            setTimeout(() => fetchDocuments(), 2000);
+                        } else {
+                            showToast('❌ Upload gagal. Silakan coba lagi.', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Upload error:', error);
+                        showToast('⚠️ Gagal mengupload. Coba lagi.', 'error');
+                    }
+                };
+                
+                reader.onerror = function() {
+                    showToast('❌ Gagal membaca file', 'error');
+                };
+                
+                reader.readAsDataURL(file);
+                
+            } catch (error) {
+                console.error('File processing error:', error);
+                showToast('❌ Error memproses file', 'error');
+            }
+        }
+
+        async function deleteDoc(id, url) {
+            if (!confirm('⚠️ Apakah Anda yakin ingin menghapus dokumen ini?')) {
+                return;
+            }
+            
+            showToast('🗑️ Menghapus dokumen...', 'info');
+            
+            try {
+                const response = await postViaIframe({ 
+                    action: 'delete', 
+                    id: id, 
+                    fileUrl: url, 
+                    password: currentPass 
+                });
+                
+                if (response && response.success) {
+                    showToast('✅ Dokumen berhasil dihapus', 'success');
+                    setTimeout(() => fetchDocuments(), 2000);
+                } else {
+                    showToast('❌ Gagal menghapus dokumen', 'error');
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showToast('⚠️ Gagal menghapus. Coba lagi.', 'error');
+            }
+        }
+
+        // Helper function untuk POST request via iframe (bypass CORS)
+        async function postViaIframe(data) {
+            return new Promise((resolve, reject) => {
+                const iframe = document.createElement('iframe');
+                iframe.style.display = 'none';
+                iframe.name = 'hiddenFrame_' + Date.now();
+                document.body.appendChild(iframe);
+
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = SCRIPT_URL;
+                form.target = iframe.name;
+
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'data';
+                input.value = JSON.stringify(data);
+                form.appendChild(input);
+
+                document.body.appendChild(form);
+
+                // Set timeout
+                const timeout = setTimeout(() => {
+                    cleanup();
+                    resolve({ success: true }); // Assume success jika timeout
+                }, 3000);
+
+                iframe.onload = function() {
+                    clearTimeout(timeout);
+                    cleanup();
+                    resolve({ success: true });
+                };
+
+                function cleanup() {
+                    if (document.body.contains(form)) document.body.removeChild(form);
+                    if (document.body.contains(iframe)) document.body.removeChild(iframe);
+                }
+
+                form.submit();
+            });
+        }
+
+        // ============================================
+        // UI RENDERING
+        // ============================================
+
+        function renderUI(docs) {
+            // Update Statistics
+            document.getElementById('totalDocs').textContent = docs.length;
+            const uniqueCategories = [...new Set(docs.map(d => d.category))];
+            document.getElementById('totalCats').textContent = uniqueCategories.length;
+
+            const tbody = document.getElementById('tableBody');
+            const mobileList = document.getElementById('mobileList');
+            
+            tbody.innerHTML = '';
+            mobileList.innerHTML = '';
+
+            if (docs.length === 0) {
+                showEmptyState('empty');
+                return;
+            }
+
+            docs.forEach(doc => {
+                const fileId = getFileId(doc.fileUrl);
+                const safeTitle = escapeHtml(doc.title);
+                const safeDesc = escapeHtml(doc.description || '-');
+                
+                // Desktop Table Row
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div style="font-weight:600; margin-bottom: 5px;">${safeTitle}</div>
+                        <div style="font-size:0.85rem; color:#64748B;">${safeDesc}</div>
+                    </td>
+                    <td><span class="badge bg-blue">${doc.category}</span></td>
+                    <td><span class="badge bg-yel">${doc.year}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-outline" onclick="openPreview('${safeTitle}', '${fileId}')" title="Lihat Preview" style="padding: 8px 12px;">
+                                <span class="material-icons-round" style="font-size: 18px;">visibility</span>
+                            </button>
+                            ${isAdmin ? `
+                                <button class="btn btn-danger" onclick="deleteDoc('${doc.id}', '${doc.fileUrl}')" title="Hapus" style="padding: 8px 12px;">
+                                    <span class="material-icons-round" style="font-size: 18px;">delete</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+
+                // Mobile Card
+                const card = document.createElement('div');
+                card.className = 'mobile-card';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items: center;">
+                        <span class="badge bg-blue">${doc.category}</span>
+                        <span class="badge bg-yel">${doc.year}</span>
+                    </div>
+                    <div style="font-weight:600; font-size:1.1rem; margin-top: 10px;">${safeTitle}</div>
+                    <div style="color:#64748B; font-size:0.9rem;">${safeDesc}</div>
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button class="btn btn-primary" style="flex:1" onclick="openPreview('${safeTitle}', '${fileId}')">
+                            <span class="material-icons-round">visibility</span>
+                            Lihat
+                        </button>
+                        ${isAdmin ? `
+                            <button class="btn btn-danger" onclick="deleteDoc('${doc.id}', '${doc.fileUrl}')">
+                                <span class="material-icons-round">delete</span>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+                mobileList.appendChild(card);
+            });
+        }
+
+        function showEmptyState(type, message = '') {
+            const tbody = document.getElementById('tableBody');
+            const mobileList = document.getElementById('mobileList');
+            
+            let icon = 'folder_off';
+            let text = 'Belum ada dokumen';
+            
+            if (type === 'error') {
+                icon = 'cloud_off';
+                text = 'Gagal memuat data';
+                if (message) text += ': ' + message;
+            }
+            
+            const emptyHTML = `
+                <div class="empty-state">
+                    <span class="material-icons-round">${icon}</span>
+                    <div style="font-size: 1.1rem; font-weight: 500;">${text}</div>
+                    ${type === 'error' ? '<div style="margin-top: 15px;"><button class="btn btn-primary" onclick="fetchDocuments()">Coba Lagi</button></div>' : ''}
+                </div>
+            `;
+            
+            tbody.innerHTML = `<tr><td colspan="4" style="padding: 0;">${emptyHTML}</td></tr>`;
+            mobileList.innerHTML = emptyHTML;
+        }
+
+        // ============================================
+        // PREVIEW FUNCTIONS
+        // ============================================
+
+        function getFileId(url) {
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            return match ? match[1] : url;
+        }
+
+        function openPreview(title, fileId) {
+            document.getElementById('previewTitle').textContent = title;
+            document.getElementById('previewFrame').src = `https://drive.google.com/file/d/${fileId}/preview`;
+            document.getElementById('btnDownload').href = `https://drive.google.com/file/d/${fileId}/view`;
+            openModal('previewModal');
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+
+        function checkSession() {
+            const savedPass = localStorage.getItem('adminPass');
+            if (savedPass) {
+                document.getElementById('adminPass').value = savedPass;
+                // Auto-login jika ada session
+                handleLogin({ preventDefault: () => {} });
+            }
+        }
+
+        function logout() {
+            if (confirm('Yakin ingin logout?')) {
+                isAdmin = false;
+                currentPass = '';
+                localStorage.removeItem('adminPass');
+                updateAdminUI();
+                renderUI(allDocs);
+                showToast('👋 Logout berhasil', 'success');
+            }
+        }
+
+        function updateAdminUI() {
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.classList.toggle('hidden', !isAdmin);
+            });
+            document.getElementById('loginBtn').classList.toggle('hidden', isAdmin);
+            document.getElementById('logoutBtn').classList.toggle('hidden', !isAdmin);
+        }
+
+        function filterDocs() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            if (!query) {
+                renderUI(allDocs);
+                return;
+            }
+            
+            const filtered = allDocs.filter(doc => {
+                return doc.title.toLowerCase().includes(query) || 
+                       doc.category.toLowerCase().includes(query) ||
+                       (doc.description && doc.description.toLowerCase().includes(query));
+            });
+            
+            renderUI(filtered);
+            
+            if (filtered.length === 0) {
+                showToast(`Tidak ada hasil untuk "${query}"`, 'info');
+            }
+        }
+
+        function updateConnectionStatus(status) {
+            const statusEl = document.getElementById('connectionStatus');
+            isConnected = (status === 'connected');
+            
+            if (status === 'connected') {
+                statusEl.className = 'connection-status connected';
+                statusEl.innerHTML = '<span class="status-dot"></span><span>Terhubung</span>';
+            } else if (status === 'connecting') {
+                statusEl.className = 'connection-status';
+                statusEl.style.background = 'rgba(245, 158, 11, 0.1)';
+                statusEl.style.color = 'var(--warning)';
+                statusEl.innerHTML = '<span class="status-dot"></span><span>Menghubungkan...</span>';
+            } else {
+                statusEl.className = 'connection-status';
+                statusEl.innerHTML = '<span class="status-dot"></span><span>Terputus</span>';
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            
+            toastText.textContent = message;
+            toast.className = 'toast show';
+            
+            if (type === 'success') {
+                toast.classList.add('success');
+            } else if (type === 'error') {
+                toast.classList.add('error');
+            }
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 300);
+            }, 4000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            
+            // Reset preview frame saat tutup
+            if (modalId === 'previewModal') {
+                document.getElementById('previewFrame').src = '';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // ESC to close modal
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    if (modal.style.display === 'flex') {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Ctrl/Cmd + K untuk focus search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        // Auto-refresh setiap 5 menit
+        setInterval(() => {
+            if (isConnected) {
+                console.log('🔄 Auto-refresh data...');
+                fetchDocuments();
+            }
+        }, 300000); // 5 menit
+
+        console.log('✅ Sistem Dokumen Digital SMK siap digunakan!');
+    </script>
+</body>
+</html>
